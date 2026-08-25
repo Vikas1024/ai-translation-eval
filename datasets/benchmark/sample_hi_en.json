@@ -1,0 +1,32 @@
+[
+  {
+    "test_case_id": "HI_EN_001",
+    "source_language": "hi",
+    "target_language": "en",
+    "source_text": "मुझे कल सुबह दस बजे दिल्ली जाना है।",
+    "reference_translation": "I need to go to Delhi tomorrow at 10 AM.",
+    "domain": "general",
+    "scenario": "travel",
+    "difficulty": "medium"
+  },
+  {
+    "test_case_id": "HI_EN_002",
+    "source_language": "hi",
+    "target_language": "en",
+    "source_text": "कृपया मुझे बताएं कि बैठक कितने बजे शुरू होगी।",
+    "reference_translation": "Please tell me what time the meeting will start.",
+    "domain": "business",
+    "scenario": "meeting",
+    "difficulty": "easy"
+  },
+  {
+    "test_case_id": "HI_EN_003",
+    "source_language": "hi",
+    "target_language": "en",
+    "source_text": "इस उत्पाद की कीमत पांच हजार रुपये है।",
+    "reference_translation": "The price of this product is five thousand rupees.",
+    "domain": "commerce",
+    "scenario": "pricing",
+    "difficulty": "easy"
+  }
+]

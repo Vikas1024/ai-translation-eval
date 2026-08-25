@@ -1,0 +1,10 @@
+pytest
+pydantic
+python-dotenv
+PyYAML
+httpx
+pandas
+pytest-cov
+ruff
+black
+openai
