@@ -8,11 +8,13 @@
 - **Dataset loading and validation:** JSON datasets are checked for duplicate IDs, invalid language codes, identical source/target languages, blank text, and empty datasets.
 - **Provider contract:** a common translation-provider interface separates the benchmark runner from a specific translation backend.
 - **Mock provider:** deterministic test provider for exercising the benchmark pipeline without external credentials.
+- **OpenAI translation adapter:** injectable OpenAI client for actual translation calls, with blank-input and empty-response guards.
 - **Benchmark runner:** executes individual cases or a complete dataset and records provider, model, output, status, latency, and errors.
 - **Deterministic checks:** current baseline verifies preservation of numeric values between source and translated text.
 - **LLM-based evaluation:** an OpenAI-backed evaluator returns structured 1–5 scores for semantic accuracy, completeness, intent preservation, context, and fluency.
 - **Judge aggregation:** combines multiple structured evaluations and reports mean, minimum, maximum, and variance per dimension.
 - **Regression checks:** persists validated JSON baselines, compares per-case dimension scores, flags score drops above a configurable threshold, and reports missing or newly added cases.
+- **Benchmark exports:** writes translation run results to UTF-8 JSON and CSV files using atomic file replacement.
 
 ## Architecture
 
@@ -92,14 +94,27 @@ It includes source text, reference translations, language codes, and basic domai
 The repository is intentionally marked as incomplete. The following areas are not implemented yet:
 
 - More advanced dataset rules, such as terminology constraints, language-pair allowlists, and corpus-level coverage checks.
-- Production-ready Anthropic, Google, and additional translation-provider adapters.
-- Report generation and benchmark result export.
+- Anthropic, Google, and additional translation-provider adapters.
 - Broader language-pair and domain coverage.
 - Human-annotated evaluation sets and judge calibration.
 - Robust handling of provider rate limits, retries, token/cost usage, and transient failures.
 - CI quality gates and reproducible benchmark artefacts.
 
 The deterministic number check is a narrow invariant check. It does not assess semantic equivalence, grammar, terminology, or translation quality as a whole.
+
+## Benchmark reports
+
+Export the raw translation results after a benchmark run:
+
+```python
+from src.reporting.report import BenchmarkReportWriter
+
+report_writer = BenchmarkReportWriter()
+report_writer.write_json(results, "reports/latest.json")
+report_writer.write_csv(results, "reports/latest.csv")
+```
+
+The report writer exports provider/model, source and target text, status, latency, timestamp, and error fields. Evaluation scores can be added to a later report schema; the current export represents translation execution results.
 
 ## Regression baselines
 
