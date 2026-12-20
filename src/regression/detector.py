@@ -31,13 +31,9 @@ class RegressionDetector:
 
     def __init__(self, threshold: int = 1):
         self.comparator = RegressionComparator()
+        if threshold < 1 or threshold > 4:
+            raise ValueError("threshold must be between 1 and 4")
         self.threshold = threshold
-        # Validate the configured threshold once at construction time.
-        self.comparator.compare if 1 <= threshold <= 4 else self._raise_threshold()
-
-    @staticmethod
-    def _raise_threshold() -> None:
-        raise ValueError("threshold must be between 1 and 4")
 
     def detect(
         self,
