@@ -5,7 +5,7 @@
 ## Current capabilities
 
 - **Typed test cases:** Pydantic models define source/target languages, source text, optional reference translation, and case metadata.
-- **Dataset loading:** JSON benchmark datasets are loaded into validated test-case models.
+- **Dataset loading and validation:** JSON datasets are checked for duplicate IDs, invalid language codes, identical source/target languages, blank text, and empty datasets.
 - **Provider contract:** a common translation-provider interface separates the benchmark runner from a specific translation backend.
 - **Mock provider:** deterministic test provider for exercising the benchmark pipeline without external credentials.
 - **Benchmark runner:** executes individual cases or a complete dataset and records provider, model, output, status, latency, and errors.
@@ -90,7 +90,7 @@ It includes source text, reference translations, language codes, and basic domai
 
 The repository is intentionally marked as incomplete. The following areas are not implemented yet:
 
-- Dataset validation rules beyond the Pydantic test-case schema.
+- More advanced dataset rules, such as terminology constraints, language-pair allowlists, and corpus-level coverage checks.
 - Production-ready Anthropic, Google, and additional translation-provider adapters.
 - Regression baseline storage, comparison, and regression detection.
 - Report generation and benchmark result export.
