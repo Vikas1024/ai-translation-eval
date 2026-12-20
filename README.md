@@ -12,6 +12,7 @@
 - **Deterministic checks:** current baseline verifies preservation of numeric values between source and translated text.
 - **LLM-based evaluation:** an OpenAI-backed evaluator returns structured 1–5 scores for semantic accuracy, completeness, intent preservation, context, and fluency.
 - **Judge aggregation:** combines multiple structured evaluations and reports mean, minimum, maximum, and variance per dimension.
+- **Regression checks:** persists validated JSON baselines, compares per-case dimension scores, flags score drops above a configurable threshold, and reports missing or newly added cases.
 
 ## Architecture
 
@@ -92,7 +93,6 @@ The repository is intentionally marked as incomplete. The following areas are no
 
 - More advanced dataset rules, such as terminology constraints, language-pair allowlists, and corpus-level coverage checks.
 - Production-ready Anthropic, Google, and additional translation-provider adapters.
-- Regression baseline storage, comparison, and regression detection.
 - Report generation and benchmark result export.
 - Broader language-pair and domain coverage.
 - Human-annotated evaluation sets and judge calibration.
@@ -100,6 +100,31 @@ The repository is intentionally marked as incomplete. The following areas are no
 - CI quality gates and reproducible benchmark artefacts.
 
 The deterministic number check is a narrow invariant check. It does not assess semantic equivalence, grammar, terminology, or translation quality as a whole.
+
+## Regression baselines
+
+The regression layer is available as a Python API. Baselines are explicit JSON files, so they can be versioned alongside a benchmark dataset or stored as CI artefacts.
+
+```python
+from src.regression.baseline import BaselineStore, EvaluationBaseline
+from src.regression.detector import RegressionDetector
+
+store = BaselineStore()
+baseline = EvaluationBaseline(
+    provider="openai",
+    model="gpt-5-mini",
+    results={"CASE_001": previous_evaluation},
+)
+store.save("baselines/openai-gpt-5-mini.json", baseline)
+
+loaded = store.load("baselines/openai-gpt-5-mini.json")
+report = RegressionDetector(threshold=1).detect(loaded, current_baseline)
+
+if report.has_regressions:
+    raise SystemExit(f"Translation quality regression: {report.model_dump()}")
+```
+
+The detector reports a regression when any of the five dimension scores drops by at least the configured number of points. It also flags cases that disappeared from the current run. Newly added cases are reported separately and do not count as regressions.
 
 ## Planned engineering sequence
 
