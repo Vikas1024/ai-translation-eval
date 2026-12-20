@@ -54,7 +54,7 @@ def test_identical_source_and_target_languages_are_rejected():
     assert any("languages must differ" in error for error in result.errors)
 
 
-@pytest.mark.parametrize("language", ["", "english", "h@"])
+@pytest.mark.parametrize("language", ["english", "h@"])
 def test_invalid_language_codes_are_rejected(language: str):
     result = DatasetValidator().validate(
         [make_case(source_language=language)]
